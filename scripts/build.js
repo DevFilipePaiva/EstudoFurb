@@ -1,6 +1,6 @@
 // Gera o app.
 //   npm run build           -> docs/index.html (versão pública)
-//   npm run build:pessoal   -> App com provas originais (uso pessoal).html (com as questões das provas; não vai para o GitHub)
+//   npm run build:pessoal   -> App com provas originais (uso pessoal).html (versão completa, com as questões das provas)
 const fs = require('fs');
 const { montar, de } = require('./dados.js');
 
@@ -9,7 +9,7 @@ let reais;
 if (pessoal) {
   const arq = de('pessoal', 'questoes-reais.json');
   if (!fs.existsSync(arq)) {
-    console.error('Falta o arquivo pessoal/questoes-reais.json. Ele não faz parte do repositório.');
+    console.error('Falta o arquivo pessoal/questoes-reais.json.');
     process.exit(1);
   }
   reais = JSON.parse(fs.readFileSync(arq, 'utf8'));

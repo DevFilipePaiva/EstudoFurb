@@ -38,7 +38,7 @@ Em contas gratuitas, o GitHub Pages exige repositório público.
 | `scripts/` | Gera o app e confere as questões. |
 | `guias/` | Como ativar o login com Google (opcional). |
 
-A pasta `pessoal/` e o arquivo `App com provas originais (uso pessoal).html` existem só no computador de quem criou o projeto e não vão para o repositório.
+A versão completa, com as questões das provas originais, está em `App com provas originais (uso pessoal).html`. Ela é gerada por `npm run build:pessoal` a partir de `pessoal/questoes-reais.json`.
 
 ## Mudar o app ou as questões
 
@@ -68,4 +68,4 @@ A certa vem sempre primeiro no arquivo. O app embaralha na tela. Acrescente ques
 
 ## Aviso
 
-Projeto de estudo independente, sem vínculo com a FURB nem com a Prefeitura de Balneário Camboriú. As provas da FURB não fazem parte deste repositório: as páginas de estudo trazem apenas links para onde elas estão publicadas.
+Projeto de estudo independente, sem vínculo com a FURB nem com a Prefeitura de Balneário Camboriú. A versão completa do app reproduz questões de provas da FURB. As páginas de estudo trazem links para onde as provas estão publicadas.
