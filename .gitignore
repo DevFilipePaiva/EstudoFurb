@@ -1,0 +1,21 @@
+# Uso pessoal: questões copiadas das provas (direito autoral). Nunca publicar.
+pessoal/
+
+# Provas e pacotes baixados
+*.pdf
+*.7z
+*.zip
+*.rar
+
+# Configuração local
+.claude/
+.vscode/
+.env
+.env.*
+
+# Node e sistema
+node_modules/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
