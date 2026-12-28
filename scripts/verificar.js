@@ -1,4 +1,4 @@
-// Confere as questões e a versão pública. Uso: npm test
+// Confere as questões e o site. Uso: npm test
 const fs = require('fs');
 const { carregar, montar, de } = require('./dados.js');
 
@@ -22,7 +22,7 @@ const publico = fs.existsSync(de('docs', 'index.html')) ? fs.readFileSync(de('do
 if (publico !== montar().html) erros.push('docs/index.html está desatualizado: rode "npm run build"');
 const dados = publico.match(/<script[^>]*id="dados"[^>]*>([\s\S]*?)<\/script>/);
 if (!dados) erros.push('docs/index.html: não achei os dados do app');
-else if (JSON.parse(dados[1]).O) erros.push('docs/index.html contém questões das provas. Não publique.');
+else if (!JSON.parse(dados[1]).O) erros.push('docs/index.html está sem as questões das provas originais');
 
 if (erros.length) {
   console.error(erros.join('\n'));

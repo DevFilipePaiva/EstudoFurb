@@ -2,7 +2,9 @@
 
 App para treinar questões no estilo da banca FURB, feito para o concurso da Guarda Municipal de Balneário Camboriú (Edital 001/2026). Funciona no celular e no computador, em um único arquivo HTML.
 
-São **1.380 questões** em 69 tópicos e 9 matérias, todas com explicação. Elas foram **escritas pelo Claude (IA)** no estilo da banca, a partir do conteúdo programático. Não são questões de prova e podem ter erro: na dúvida, vale a lei.
+São **1.380 questões adaptadas** em 69 tópicos e 9 matérias, todas com explicação. Elas foram **escritas pelo Claude (IA)** no estilo da banca, a partir do conteúdo programático. Não são questões de prova e podem ter erro: na dúvida, vale a lei.
+
+O app traz também **129 questões reais**, tiradas de provas da FURB, em uma aba separada.
 
 ## O que o app faz
 
@@ -38,7 +40,7 @@ Em contas gratuitas, o GitHub Pages exige repositório público.
 | `scripts/` | Gera o app e confere as questões. |
 | `guias/` | Como ativar o login com Google (opcional). |
 
-A versão completa, com as questões das provas originais, está em `App com provas originais (uso pessoal).html`. Ela é gerada por `npm run build:pessoal` a partir de `pessoal/questoes-reais.json`.
+As questões das provas originais ficam em `pessoal/questoes-reais.json`. O arquivo `App com provas originais (uso pessoal).html` é uma cópia do site para baixar e abrir no computador.
 
 ## Mudar o app ou as questões
 
@@ -49,7 +51,7 @@ npm run build
 npm test
 ```
 
-O primeiro comando gera o `docs/index.html`. O segundo confere as questões e avisa se o site está desatualizado. Não edite o `docs/index.html` direto: o próximo build apaga a mudança.
+O primeiro comando gera o `docs/index.html` e a cópia para baixar. O segundo confere as questões e avisa se o site está desatualizado. Não edite o `docs/index.html` direto: o próximo build apaga a mudança.
 
 Cada questão ocupa uma linha, com os campos separados por `|`:
 
@@ -68,4 +70,4 @@ A certa vem sempre primeiro no arquivo. O app embaralha na tela. Acrescente ques
 
 ## Aviso
 
-Projeto de estudo independente, sem vínculo com a FURB nem com a Prefeitura de Balneário Camboriú. A versão completa do app reproduz questões de provas da FURB. As páginas de estudo trazem links para onde as provas estão publicadas.
+Projeto de estudo independente, sem vínculo com a FURB nem com a Prefeitura de Balneário Camboriú. O app reproduz questões de provas da FURB. As páginas de estudo trazem links para onde as provas estão publicadas.

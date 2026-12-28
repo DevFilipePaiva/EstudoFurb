@@ -265,7 +265,7 @@ carrega();
 // id da questão: "PTa.3". Ids "r." são de uma versão antiga e ficam fora da conta
 var topM={};
 D.M.forEach(function(m){m[3].forEach(function(c){topM[c]=m})});
-var REAIS=!!D.O,OR=D.O||{H:{},Q:{}}; // REAIS: só a versão pessoal traz as questões das provas
+var REAIS=!!D.O,OR=D.O||{H:{},Q:{}}; // REAIS: há questões das provas originais nos dados
 function idsO(c){return(OR.Q[c]||[]).map(function(q){return c+'.'+q[0]})}
 function idsA(c){return D.A[c].map(function(_,i){return c+'.'+(i+1)})}
 var modo='';

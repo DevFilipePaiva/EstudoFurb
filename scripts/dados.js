@@ -28,8 +28,10 @@ function carregar() {
   return { materias, topicos, questoes };
 }
 
-// monta o app em um único HTML; "reais" (opcional) são as questões das provas, só para a versão pessoal
-function montar(reais) {
+// monta o app em um único HTML, com as adaptações e as questões das provas originais
+function montar() {
+  const marca = require('./marca.js');
+  const reais = JSON.parse(fs.readFileSync(de('pessoal', 'questoes-reais.json'), 'utf8'));
   const { materias, topicos, questoes } = carregar();
   const codigos = materias.flatMap((m) => m.topicos);
   const D = {
@@ -38,12 +40,9 @@ function montar(reais) {
     A: questoes,
     st: { t: codigos.length, a: codigos.reduce((s, c) => s + questoes[c].length, 0) },
   };
-  if (reais) {
-    const marca = require('./marca.js');
-    for (const k in reais.Q) reais.Q[k].forEach((q) => { q[7] = marca(k + '.' + q[0], q[7]); });
-    D.O = reais;
-    D.st.o = Object.values(reais.Q).flat().length;
-  }
+  for (const k in reais.Q) reais.Q[k].forEach((q) => { q[7] = marca(k + '.' + q[0], q[7]); });
+  D.O = reais;
+  D.st.o = Object.values(reais.Q).flat().length;
   const json = JSON.stringify(D).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ' ');
   const html = fs.readFileSync(de('src', 'app.html'), 'utf8').replace(/\r\n/g, '\n').replace('/*DADOS*/', () => json);
   return { html, total: D.st };
