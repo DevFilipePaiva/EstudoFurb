@@ -38,7 +38,7 @@ Em contas gratuitas, o GitHub Pages exige repositório público.
 | `scripts/` | Gera o app e confere as questões. |
 | `guias/` | Como ativar o login com Google (opcional). |
 
-A pasta `pessoal/` existe só no computador de quem criou o projeto e não vai para o repositório.
+A pasta `pessoal/` e o arquivo `App com provas originais (uso pessoal).html` existem só no computador de quem criou o projeto e não vão para o repositório.
 
 ## Mudar o app ou as questões
 
